@@ -1,9 +1,17 @@
 import express from "express";
-
+import subjectsRouter from "./routes/subjects";
+import cors from "cors";
 const app = express();
 const PORT = 3000;
 
+app.use(cors({
+    origin: process.env.FRONTEND_URL,
+    method: ["GET" , "POST" , "PUT" , "DELETE"],
+    credentials: true
+}))
 app.use(express.json());
+app.use("/api/subjects" , subjectsRouter);
+
 app.get("/", (req , res) => {
     res.send("Hello! Welcome to the classroom API");
 })
